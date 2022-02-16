@@ -3,7 +3,6 @@ http_URL = "http:" "//" host [ ":" port ] [ abs_path [ "?" query ]]
 - if the port is empty, port 80 is assumed
 - the use of IP addresses should aoivded
 - if abs_path not present, it must be given as "/" as request-URI
-- if a proxy receives a host name which is not fully qualified domain name, it may add its domain to the host name it received. {**Action**: add non-qualified domain name???}
 - comparison of host name, scheme names must be case-insensitive {**Action**: parse all the char into small character}
 - characters in the reserved / unsafe sets are equivalent to "% HEX HEX"encoding {**Action**: search for %, and convert the hex code}
 e.g. these URIs are equivalent
@@ -25,3 +24,10 @@ Cannot be empty | at least "/" (the server root), if none is present in the orig
 e.g. GET /pub/WWW/TheProject.html HTTP/1.1
      Host: www.w3.org
 ### authority (do not to deal, as it is only used by CONNECT method)
+
+## Implementation rules
+1. empty path component = " / "
+2. no port value = port "80"
+3 scheme names: case-insensative => parse all in the small character
+4. % means to convert the HEX code into character
+5. 
