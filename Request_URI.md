@@ -1,3 +1,23 @@
+## characters in URI
+### reserved characters (to avoid being interpreted as delimiters)
+- % HEXDIG HEXDIG: require normalisation to uppercase letters as "a" is the same as "A". 
+- reserved = general-delimiters or sub-delimiters
+- general delimiters = : / ? # [ ] @
+- sub-delimiters = ! $ & ' ( ) * + , ; =
+- **if the reserved character is not within the set, it must be interpreted as the data octet (so in this case do not require normalisation?)**
+### unreserved characters
+- unreserved = ALPHA / DIGIT / "-" / "." / "_" / "~"
+- **if the above characters are encoded with %, for consistency it should be decoded to the corresponding unreserved characters by URI normalisers**
+## syntax components
+**foo** :// **example.com:8042** / **over/there** ? **name=ferret** # **nose**\
+[scheme]  ..  [authority] ............ [path] ......... [query] .... [fragment]\
+###1. scheme
+
+
+
+
+
+
 ## http URL
 http_URL = "http:" "//" host [ ":" port ] [ abs_path [ "?" query ]]
 - if the port is empty, port 80 is assumed
@@ -30,4 +50,5 @@ e.g. GET /pub/WWW/TheProject.html HTTP/1.1
 2. no port value = port "80"
 3 scheme names: case-insensative => parse all in the small character
 4. % means to convert the HEX code into character
-5. 
+5. "localhost" 
+6. % HEXDIG HEXDIG (the 2 digits followed the % should be normalised to uppercase digit)
