@@ -38,3 +38,6 @@
     larger than the client wishes to process if the field semantics are
     such that the dropped value(s) can be safely ignored without changing
     the message framing or response semantics.
+-   **Accept-Language** : The server possibly can send back a 406 (Not Acceptable) error code when unable to serve content in a matching 
+    language. However, such a behavior is rarely implemented for a better user experience, and servers often ignore the header in such 
+     cases.
