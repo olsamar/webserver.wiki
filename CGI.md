@@ -1,0 +1,1 @@
+# CGI(common gateway interface)
