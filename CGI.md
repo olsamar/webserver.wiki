@@ -11,6 +11,15 @@ https://www.oreilly.com/openbook/cgi/ch01_02.html
 - gateway to database: form queries(e.g. SQL) to read the information within the database and send the information to the client
 - virtual documents: create virtual document on the fly in response to user's information request
 
+### Internal working of CGI
+**How does server recognise CGI**: Most servers expect CGI programs and scripts to reside in a special directory, usually called cgi-bin, and/or to have a certain file extension. When a server recognises that the address being requested is a CGI program, the server does not return the file contents verbatim. Instead, the server tries to execute the program.
+In our case, the subject mentioned that our server need to execute CGI based on certain extension. (e.g. php)
+
+
+1. to run the program, we need the absolute path for the program, any parameter, and ENV. 
+absolute path = root (in config file) + path (parsed in URI)
+
+
 
 
 
