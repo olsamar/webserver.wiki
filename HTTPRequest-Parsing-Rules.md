@@ -41,3 +41,11 @@
 -   **Accept-Language** : The server possibly can send back a 406 (Not Acceptable) error code when unable to serve content in a matching 
     language. However, such a behavior is rarely implemented for a better user experience, and servers often ignore the header in such 
      cases.
+
+## Message body
+
+-   **Transfer-Encoding header is present and chunked transfer coding is not the final encoding**,
+    the message body length cannot be determined reliably; the server MUST respond with the 400 status code and then close the connection.
+-   The server MUST respond with a **400 status code** if **no Transfer-Encoding** and : 
+     - either **multiple Content-Length header fields having differing field-values**
+     - **single Content-Length header field having an invalid value**
