@@ -19,12 +19,25 @@ In our case, the subject mentioned that our server need to execute CGI based on 
 ### Identification of CGI from client request
 - According to the subject, execute CGI should be based on certain file extension(e.g. .php).
 - We won't call the CGI directly, use the full path as PATH_INFO. This variable specifies a path to be interpreted by the CGI script. It identifies the resource or sub-resource to be returned by the CGI script, and is derived from the portion of the URI path hierarchy following the part that identifies the script itself. Unlike a URI path, the PATH_INFO is not URL-encoded, and cannot contain path-segment parameters. A PATH_INFO of “/” represents a single void path segment.
+> path-segment parameters = ";" param \
+example: http://www.example.com/first-segment;f1=WWW/second-segment;s1=1;s2=2/index.html;i1=100;abc=200?type=HelloWorld \
+first segment parameter is f1, second segment is s1 and s2. Third segment param is i1, abc
 * case-sensative
 * 
 
 ### Processing CGI request
 - Script selection: 
 - How to handle accept uploaded files and configure where they should be saved
+> POST method \
+the script must check the CONTENT_LENGTH before read the attached message body \
+should check the CONTENT_TYPE before processing it ??what to check
+
+> GET & HEAD method \
+the server should treat the query-string as a search-string and parse it into words, using the rules \
+After parsing, each search-word is URL-decoded, added to the command line argument list \
+If the server cannot create any part of the argument list, then the server must not generate any command line information. e.g. number of the arguments greater than OS or server limits, or one of the words not representable as an argument \
+The script SHOULD check to see if the QUERY_STRING value contains an unencoded “=” character, and SHOULD NOT use the command line arguments if it does. [error checking?? when ?a=b=c this is not qualified to go into command line arguments]
+
 ### Convert CGI response into the response to client
 
 
