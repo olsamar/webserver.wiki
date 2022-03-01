@@ -49,3 +49,4 @@
 -   The server MUST respond with a **400 status code** if **no Transfer-Encoding** and : 
      - either **multiple Content-Length header fields having differing field-values**
      - **single Content-Length header field having an invalid value**
+-   For a request with a **too short Content-length** the remaining data will be interpreted as **another HTTP request** on the same connection.
