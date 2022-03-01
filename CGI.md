@@ -15,6 +15,21 @@ https://www.oreilly.com/openbook/cgi/ch01_02.html
 **How does server recognise CGI**: Most servers expect CGI programs and scripts to reside in a special directory, usually called cgi-bin, and/or to have a certain file extension. When a server recognises that the address being requested is a CGI program, the server does not return the file contents verbatim. Instead, the server tries to execute the program.
 In our case, the subject mentioned that our server need to execute CGI based on certain extension. (e.g. php)
 
+## Implementation of CGI
+### Identification of CGI from client request
+- According to the subject, execute CGI should be based on certain file extension(e.g. .php).
+- We won't call the CGI directly, use the full path as PATH_INFO. This variable specifies a path to be interpreted by the CGI script. It identifies the resource or sub-resource to be returned by the CGI script, and is derived from the portion of the URI path hierarchy following the part that identifies the script itself. Unlike a URI path, the PATH_INFO is not URL-encoded, and cannot contain path-segment parameters. A PATH_INFO of “/” represents a single void path segment.
+* case-sensative
+* 
+
+### Processing CGI request
+- Script selection: 
+- How to handle accept uploaded files and configure where they should be saved
+### Convert CGI response into the response to client
+
+
+
+
 
 1. to run the program, we need the absolute path for the program, any parameter, and ENV. 
 absolute path = root (in config file) + path (parsed in URI)
