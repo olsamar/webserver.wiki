@@ -45,8 +45,9 @@
 ## Message body
 
 -   **Transfer-Encoding header is present and chunked transfer coding is not the final encoding**,
-    the message body length cannot be determined reliably; the server MUST respond with the 400 status code and then close the connection.
+    the message body length cannot be determined reliably; the server MUST respond with the **400 status code** and then close the connection.
 -   The server MUST respond with a **400 status code** if **no Transfer-Encoding** and : 
      - either **multiple Content-Length header fields having differing field-values**
      - **single Content-Length header field having an invalid value**
+-   A server MAY reject a **request that contains a message body but not a Content-Length** by responding with **411 (Length Required).**
 -   For a request with a **too short Content-length** the remaining data will be interpreted as **another HTTP request** on the same connection.
