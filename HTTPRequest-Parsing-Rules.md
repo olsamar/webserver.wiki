@@ -56,11 +56,11 @@
  - **Trailer Part**: 
    A sender **MUST NOT** generate a trailer that contains a field necessary
    for message framing fields. SO the following are disallowed:
-    - message framing headers (e.g., Transfer-Encoding and Content-Length),
-    - routing headers (e.g., Host),
-    - request modifiers (e.g., controls and conditionals, like Cache-Control, Max-Forwards, or TE),
-    - authentication headers (e.g., Authorization or Set-Cookie),
-    - Content-Encoding, Content-Type, Content-Range, and Trailer itself.
+    - message framing headers (e.g., **Transfer-Encoding and Content-Length**),
+    - routing headers (e.g., **Host**),
+    - request modifiers (e.g., **controls and conditionals, like Cache-Control, Max-Forwards, or TE**),
+    - authentication headers (e.g., **Authorization or Set-Cookie**),
+    - **Content-Encoding, Content-Type, Content-Range, and Trailer** itself.
 
    A recipient **MUST ignore (or consider as an error) any fields that are
    forbidden to be sent in a trailer**
