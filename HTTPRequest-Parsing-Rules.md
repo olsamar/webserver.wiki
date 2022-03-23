@@ -51,3 +51,16 @@
      - **single Content-Length header field having an invalid value**
 -   A server MAY reject a **request that contains a message body but not a Content-Length** by responding with **411 (Length Required).**
 -   For a request with a **too short Content-length** the remaining data will be interpreted as **another HTTP request** on the same connection.
+
+### Chunked:
+ - **Trailer Part**: 
+   A sender **MUST NOT** generate a trailer that contains a field necessary
+   for message framing fields. SO the following are disallowed:
+    - message framing headers (e.g., Transfer-Encoding and Content-Length),
+    - routing headers (e.g., Host),
+    - request modifiers (e.g., controls and conditionals, like Cache-Control, Max-Forwards, or TE),
+    - authentication headers (e.g., Authorization or Set-Cookie),
+    - Content-Encoding, Content-Type, Content-Range, and Trailer itself.
+
+   A recipient **MUST ignore (or consider as an error) any fields that are
+   forbidden to be sent in a trailer**
