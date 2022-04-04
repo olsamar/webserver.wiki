@@ -5,7 +5,7 @@
 We need a path to the requested file or directory. For our project it is the root information coming from matched virtual server and location block plus the path parsed from the URI
 
 > file_path = get (root + URI)
-> 
+
 1. Check if the file exists
 2. If it's a directory
     1. search for an index page & if found, serve the file
