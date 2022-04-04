@@ -14,3 +14,12 @@ We need a path to the requested file or directory. For our project it is the roo
         2. else, return forbidden error
 3. If it's not a directory = it's a file
     1. serve the file
+
+### DELETE
+
+In order to delete the file, again we need a path to the requested file or directory. 
+
+1. Check if the file exists
+2. Check if it's a regular file allowing only normal files to be removed
+3. Unlink the file
+4. Return an html page indicating that the file has been deleted
