@@ -1,6 +1,6 @@
 ### GET & HEAD
 
-#Serves different static content like html, jpeg, json, pdf as well as directories.
+[] - Serves different static content like html, jpeg, json, pdf as well as directories.
 
 We need a path to the requested file or directory. For our project it is the root information coming from matched virtual server and location block plus the path parsed from the URI
 
