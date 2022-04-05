@@ -1,3 +1,12 @@
+Here's some example of requests
+| Route | Method Type | Full route	 | Description |
+| --- | --- | --- | --- |
+| /img | GET | http://localhost/img | Get index page |
+| /img/image.png | GET | http://localhost/img/image.png | Get image.png |
+| /uplaod | POST | http://localhost/upload/ | Create new resource |
+| /upload/test.txt | PUT	 | http://localhost/upload/test.txt | Update a resource |
+| /upload/test.txt | DELETE | http://localhost/upload/test.txt | Deletes a resource |# ## # 
+
 ### GET & HEAD
 
 > Serves different static content like html, jpeg, json, pdf as well as directories.
@@ -23,3 +32,9 @@ In order to delete the file, again we need a path to the requested file or direc
 2. Check if it's a regular file allowing only normal files to be removed
 3. Unlink the file
 4. Return an html page indicating that the file has been deleted
+
+### POST
+
+Creates a new resource. So, POST requests URI is something like this http://localhost/upload/
+Response is always 201 because request is meant to create a new resource. Also, the URI does not hold any file information.
+It only refers to directory to upload.
