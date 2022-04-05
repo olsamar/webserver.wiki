@@ -35,6 +35,7 @@ In order to delete the file, again we need a path to the requested file or direc
 
 ### POST
 
-Creates a new resource. So, POST requests URI is something like this http://localhost/upload/
-Response is always 201 because request is meant to create a new resource. 
-Also, the URI does not hold any file information. It only refers to directory to upload.
+- Creates a new resource. 
+- POST requests URI is something like this http://localhost/upload/
+- Response is always 201 because request is meant to create a new resource. 
+- Also, the URI does not hold any file information. It only refers to directory to upload.
